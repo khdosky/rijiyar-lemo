@@ -2,6 +2,5 @@ __pycache__/
 *.pyc
 .venv/
 .env
-reports/inventory.json
-reports/transfer.json
+reports/
 *.tmp

@@ -12,7 +12,6 @@ BASE = "https://profmsanirijiyarlemo.net"
 CATEGORY = BASE + "/lessons/category/Tafsirin-Ramadan"
 HOST = urlsplit(BASE).hostname
 AGENT = "RamadanTafsirArchive/1.0"
-YEAR_COUNTS = {2025:(27,27),2024:(27,27),2023:(27,27),2022:(27,21),2021:(27,27),2020:(17,15),2019:(27,27),2018:(27,27),2017:(27,27),2016:(27,26),2015:(27,26),2014:(27,27),2013:(27,27),2012:(27,27),2010:(27,27),2008:(27,27),2007:(27,25)}
 ROOT = Path(__file__).resolve().parents[1]
 REPORTS = ROOT / "reports"
 MANIFEST = REPORTS / "inventory.json"
@@ -79,8 +78,3 @@ def read_json(path):
 def audio_type(content_type):
     return content_type.split(";")[0].lower().strip() in ("audio/mpeg","audio/mp3","audio/x-mpeg","application/octet-stream","binary/octet-stream")
 
-def require_permission():
-    if os.environ.get("REDISTRIBUTION_CONFIRMATION") != "I_HAVE_WRITTEN_PERMISSION":
-        raise SystemExit("Upload blocked: explicit redistribution confirmation required.")
-    if not os.environ.get("PERMISSION_REFERENCE","").strip():
-        raise SystemExit("Upload blocked: written permission reference required.")

@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "collections": [
+    {
+      "id": "2025",
+      "title": "Tafsirin Ramadan 2025",
+      "year": 2025,
+      "count": 27,
+      "file": "ramadan-tafsir/2025.json"
+    },
+    {
+      "id": "2024",
+      "title": "Tafsirin Ramadan 2024",
+      "year": 2024,
+      "count": 27,
+      "file": "ramadan-tafsir/2024.json"
+    },
+    {
+      "id": "2023",
+      "title": "Tafsirin Ramadan 2023",
+      "year": 2023,
+      "count": 27,
+      "file": "ramadan-tafsir/2023.json"
+    },
+    {
+      "id": "2022",
+      "title": "Tafsirin Ramadan 2022",
+      "year": 2022,
+      "count": 21,
+      "file": "ramadan-tafsir/2022.json"
+    },
+    {
+      "id": "2021",
+      "title": "Tafsirin Ramadan 2021",
+      "year": 2021,
+      "count": 27,
+      "file": "ramadan-tafsir/2021.json"
+    },
+    {
+      "id": "2020",
+      "title": "Tafsirin Ramadan 2020",
+      "year": 2020,
+      "count": 15,
+      "file": "ramadan-tafsir/2020.json"
+    },
+    {
+      "id": "2019",
+      "title": "Tafsirin Ramadan 2019",
+      "year": 2019,
+      "count": 27,
+      "file": "ramadan-tafsir/2019.json"
+    },
+    {
+      "id": "2018",
+      "title": "Tafsirin Ramadan 2018",
+      "year": 2018,
+      "count": 27,
+      "file": "ramadan-tafsir/2018.json"
+    },
+    {
+      "id": "2017",
+      "title": "Tafsirin Ramadan 2017",
+      "year": 2017,
+      "count": 27,
+      "file": "ramadan-tafsir/2017.json"
+    },
+    {
+      "id": "2016",
+      "title": "Tafsirin Ramadan 2016",
+      "year": 2016,
+      "count": 26,
+      "file": "ramadan-tafsir/2016.json"
+    },
+    {
+      "id": "2015",
+      "title": "Tafsirin Ramadan 2015",
+      "year": 2015,
+      "count": 26,
+      "file": "ramadan-tafsir/2015.json"
+    },
+    {
+      "id": "2014",
+      "title": "Tafsirin Ramadan 2014",
+      "year": 2014,
+      "count": 27,
+      "file": "ramadan-tafsir/2014.json"
+    },
+    {
+      "id": "2013",
+      "title": "Tafsirin Ramadan 2013",
+      "year": 2013,
+      "count": 27,
+      "file": "ramadan-tafsir/2013.json"
+    },
+    {
+      "id": "2012",
+      "title": "Tafsirin Ramadan 2012",
+      "year": 2012,
+      "count": 27,
+      "file": "ramadan-tafsir/2012.json"
+    },
+    {
+      "id": "2010",
+      "title": "Tafsirin Ramadan 2010",
+      "year": 2010,
+      "count": 27,
+      "file": "ramadan-tafsir/2010.json"
+    },
+    {
+      "id": "2008",
+      "title": "Tafsirin Ramadan 2008",
+      "year": 2008,
+      "count": 27,
+      "file": "ramadan-tafsir/2008.json"
+    },
+    {
+      "id": "2007",
+      "title": "Tafsirin Ramadan 2007",
+      "year": 2007,
+      "count": 25,
+      "file": "ramadan-tafsir/2007.json"
+    }
+  ]
+}
