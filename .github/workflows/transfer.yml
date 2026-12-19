@@ -1,0 +1,94 @@
+name: Ramadan Tafsir inventory and authorized transfer
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Inventory only, or copy after written authorization"
+        type: choice
+        options: [dry-run, authorized-upload]
+        default: dry-run
+      max_storage_gb:
+        description: "Total destination bucket cap (decimal GB)"
+        type: number
+        default: 8
+      confirmation:
+        description: "For upload only: I_HAVE_WRITTEN_PERMISSION"
+        type: string
+        default: ""
+concurrency:
+  group: rijiyar-lemo-transfer
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python -m playwright install --with-deps chromium
+      - run: python scripts/scrape.py
+      - name: Plan only
+        env:
+          MAX_GB: ${{ inputs.max_storage_gb }}
+        run: python scripts/transfer.py --max-storage-gb "$MAX_GB"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: inventory
+          path: reports/inventory.json
+          if-no-files-found: warn
+          retention-days: 7
+  upload:
+    needs: inventory
+    if: inputs.mode == 'authorized-upload' && inputs.confirmation == 'I_HAVE_WRITTEN_PERMISSION'
+    environment: redistribution-approved
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: inventory
+          path: reports
+      - name: Authorized copy
+        env:
+          REDISTRIBUTION_CONFIRMATION: ${{ inputs.confirmation }}
+          PERMISSION_REFERENCE: ${{ secrets.PERMISSION_REFERENCE }}
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET_NAME: ${{ vars.R2_BUCKET_NAME || 'rijiyar-lemo' }}
+          MAX_GB: ${{ inputs.max_storage_gb }}
+        run: python scripts/transfer.py --upload --max-storage-gb "$MAX_GB"
+      - name: Generate app catalog
+        env:
+          REDISTRIBUTION_CONFIRMATION: ${{ inputs.confirmation }}
+          PERMISSION_REFERENCE: ${{ secrets.PERMISSION_REFERENCE }}
+          R2_PUBLIC_BASE_URL: ${{ vars.R2_PUBLIC_BASE_URL }}
+        run: python scripts/generate_json.py
+      - name: Commit app JSON only
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Update verified Ramadan Tafsir catalogue"
+          git push
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: transfer-report
+          path: reports/transfer.json
+          if-no-files-found: warn
+          retention-days: 7
