@@ -2,6 +2,10 @@
   "schema_version": 1,
   "source": "https://profmsanirijiyarlemo.net/lessons/category/Tafsirin-Ramadan",
   "years": {
+    "2026": {
+      "lessons": 1,
+      "audio": 1
+    },
     "2025": {
       "lessons": 27,
       "audio": 27

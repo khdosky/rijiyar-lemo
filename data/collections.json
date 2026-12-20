@@ -2,6 +2,13 @@
   "schema_version": 1,
   "collections": [
     {
+      "id": "2026",
+      "title": "Tafsirin Ramadan 2026",
+      "year": 2026,
+      "count": 1,
+      "file": "ramadan-tafsir/2026.json"
+    },
+    {
       "id": "2025",
       "title": "Tafsirin Ramadan 2025",
       "year": 2025,
